@@ -1,0 +1,8 @@
+ProductID,ProductName,Category,Price,Stock
+P001,Phone,Electronics,699,120
+P002,Laptop,Electronics,1200,60
+P003,Tablet,Electronics,450,80
+P004,Headphones,Accessories,199,150
+P005,Charger,Accessories,49,200
+P006,Keyboard,Accessories,89,100
+P007,Monitor,Electronics,300,40
