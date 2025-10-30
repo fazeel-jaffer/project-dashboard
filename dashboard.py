@@ -59,9 +59,22 @@ if len(num_cols) > 0:
 if len(cat_cols) > 0:
     st.write("### Categorical Columns")
     for col in cat_cols:
-        fig = px.bar(df[col].value_counts().reset_index(),
-                     x="index", y=col, title=f"Category Distribution - {col}")
-        st.plotly_chart(fig, use_container_width=True)
+        value_counts = df[col].value_counts().reset_index()
+        value_counts.columns = [col, "Count"]
+        value_counts = value_counts.dropna(subset=[col])
+
+        if not value_counts.empty:
+            fig = px.bar(
+                value_counts,
+                x=col,
+                y="Count",
+                title=f"Category Distribution - {col}",
+                text_auto=True
+            )
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.warning(f"No valid data for column '{col}'.")
+
 
 # --- Search Functionality ---
 st.subheader("🔍 Search Within Data")
